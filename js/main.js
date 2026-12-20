@@ -21,3 +21,41 @@ function hideAll() {
         screens[i].classList.add("hidden");
     }
 }
+function newGame() {
+    state = {
+        hp: MAX_HP, 
+        gems: 0,
+        score: 0,
+        lvl: 0,     
+        lap: 1      
+    };
+    startLvl(0);
+}
+
+function startLvl(index) {
+    state.lvl = index;
+    showLvl(index);
+    spawn(index);
+    hideAll();
+    hud.classList.remove("hidden");
+    playing = true;
+    startAtk();
+    onLevel.broadcast(index);
+}
+
+layer.addEventListener("click", function (event) {
+   if (!playing || event.target.classList.contains("crystal")) {
+        return;
+    }
+    fire();
+    onShot.broadcast();
+
+    let enemy = getEnemy(event.target);
+    if (enemy === undefined) {
+        return; 
+    }
+    hit(enemy, event.clientX, event.clientY);
+    if (enemies.length === 0) {
+        win();
+    }
+});
