@@ -40,3 +40,28 @@ function pauseMusic(isPaused) {
     music.play();
   }
 }
+
+shotObserver.subscribe(function () {
+  playSound("sounds/shot.mp3", 0.6);
+});
+
+enemyHitObserver.subscribe(function () {
+  playSound("sounds/hit.mp3", 0.3);
+});
+
+enemyKilledObserver.subscribe(function () {
+  playSound("sounds/explosion.mp3", 0.7);
+});
+
+playerHitObserver.subscribe(function () {
+  playSound("sounds/hit.mp3", 0.2);
+});
+
+gameOverObserver.subscribe(function () {
+  stopMusic();
+  playSound("sounds/explosion.mp3", 1);
+});
+
+levelStartObserver.subscribe(playMusic);
+pauseObserver.subscribe(pauseMusic);
+menuObserver.subscribe(stopMusic);
