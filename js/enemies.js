@@ -89,4 +89,25 @@ function kill(enemy, x, y) {
     onKill.broadcast(enemy);
     onState.broadcast();
 }
+// атаки ворогів
+
+
+function startAtk() {
+    timer = setInterval(attack, 2000);
+}
+
+function stopAtk() {
+    clearInterval(timer);
+}
+
+function attack() {
+    turn = (turn + 1) % enemies.length;
+    let enemy = enemies[turn];
+
+    enemy.el.classList.add("attack");
+    setTimeout(function () {
+        enemy.el.classList.remove("attack");
+    }, 400);
+    hurt(DMG);
+}
 
