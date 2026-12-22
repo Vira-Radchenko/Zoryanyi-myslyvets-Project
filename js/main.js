@@ -88,3 +88,39 @@ function hurt(dmg) {
         lose();
     }
 }
+function pause() {
+    if (!playing) {
+        return; 
+    }
+    playing = false;
+    stopAtk();
+    pauseScr.classList.remove("hidden");
+    onPause.broadcast(true);
+}
+
+function resume() {
+    playing = true;
+    pauseScr.classList.add("hidden");
+    startAtk();
+    onPause.broadcast(false);
+}
+
+function toMenu() {
+    playing = false;
+    stopAtk();
+    clear();
+    hideAll();
+    hud.classList.add("hidden");
+    menu.classList.remove("hidden");
+    onMenu.broadcast();
+}
+
+document.getElementById("newBtn").addEventListener("click", newGame);
+document.getElementById("restartBtn").addEventListener("click", newGame);
+document.getElementById("nextBtn").addEventListener("click", function () {
+    startLvl(next);
+});
+document.getElementById("pauseBtn").addEventListener("click", pause);
+document.getElementById("resumeBtn").addEventListener("click", resume);
+document.getElementById("quitBtn").addEventListener("click", toMenu);
+document.getElementById("backBtn").addEventListener("click", toMenu);
