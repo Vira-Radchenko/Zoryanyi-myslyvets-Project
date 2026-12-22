@@ -7,10 +7,10 @@ const TYPES = {
     boss: { hp: 20, score: 1000 }
 };
 
-const DMG = 8;  // скільки корпусу знімає удар ворога
+const DMG = 8;  
 
 // Рівні 
-// x, y — де стоїть ворог, у відсотках від ширини і висоти екрана
+
 const levels = [
     {
         name: "Орбіта Землі",
@@ -37,7 +37,7 @@ const levels = [
     }
 ];
 
-const BONUS = 2; // на скільки міцніші вороги 
+const BONUS = 2;
 
 function showLvl(index) {
     document.getElementById("game").dataset.level = index;
