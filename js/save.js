@@ -35,3 +35,44 @@ function loadProgress() {
   state.score = data.score;
   startLevel(data.level);
 }
+
+// Рекорд
+function getBest() {
+  let best = localStorage.getItem("hunter-best");
+  if (best === null) {
+    return 0; // якщо перший запуск
+  }
+  return Number(best);
+}
+
+function updateBest() {
+  if (state.score > getBest()) {
+    localStorage.setItem("hunter-best", state.score);
+  }
+}
+
+// кнопка Продовжити лише якщо є збереження; рекорд у меню і після програшу
+function showSaveInfo() {
+  if (hasSave()) {
+    continueBtn.classList.remove("hidden");
+  } else {
+    continueBtn.classList.add("hidden");
+  }
+  menuBest.textContent = "Рекорд: " + getBest();
+  gameOverBest.textContent = "Рекорд: " + getBest();
+}
+
+// Якщо програш лише рекорд зберігається
+function onGameOver() {
+  updateBest();
+  deleteSave();
+  showSaveInfo();
+}
+
+levelStartObserver.subscribe(saveProgress);
+stateObserver.subscribe(updateBest);
+gameOverObserver.subscribe(onGameOver);
+menuObserver.subscribe(showSaveInfo);
+continueBtn.addEventListener("click", loadProgress);
+
+showSaveInfo();
