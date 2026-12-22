@@ -1,14 +1,13 @@
 "use strict";
 
 // Типи ворогів 
-// hp — здоров'я (скільки кліків), score — очки за знищення
 const TYPES = {
     ufo: { hp: 4, score: 100 },
     fighter: { hp: 3, score: 150 },
     boss: { hp: 20, score: 1000 }
 };
 
-const DMG = 8;  // скільки корпусу знімає удар будь-якого ворога
+const DMG = 8;  // скільки корпусу знімає удар ворога
 
 // Рівні 
 // x, y — де стоїть ворог, у відсотках від ширини і висоти екрана
@@ -38,9 +37,8 @@ const levels = [
     }
 ];
 
-const BONUS = 2; // на скільки міцніші вороги на кожному новому колі
+const BONUS = 2; // на скільки міцніші вороги 
 
-// вигляд рівня: JS лише пише номер у data-level, а фон і планету вибирає css
 function showLvl(index) {
     document.getElementById("game").dataset.level = index;
 }
