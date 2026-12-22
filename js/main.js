@@ -59,3 +59,32 @@ layer.addEventListener("click", function (event) {
         win();
     }
 });
+function win() {
+    playing = false;
+    stopAtk();
+    next = state.lvl + 1;
+    let text = "Попереду — ";
+
+    if (next === levels.length) {
+        next = 0;
+        state.lap += 1;
+        text = "Коло " + state.lap + "! Вороги міцніші. Попереду — ";
+    }
+
+    setTimeout(function () {
+        winText.textContent = text + levels[next].name;
+        winScr.classList.remove("hidden");
+    }, 1500); 
+}
+
+function hurt(dmg) {
+    state.hp = Math.max(state.hp - dmg, 0); 
+    flash();
+    popup("12%", "82%", "-" + dmg, "#ff5a5a");
+    onHurt.broadcast();
+    onState.broadcast();
+
+    if (state.hp === 0) {
+        lose();
+    }
+}
