@@ -1,13 +1,14 @@
 "use strict";
 
-// Типи ворогів 
-const ENEMY_TYPES = {
+//Типи ворогів 
+
+const TYPES = {
     ufo: { hp: 4, score: 100 },
     fighter: { hp: 3, score: 150 },
     boss: { hp: 20, score: 1000 }
 };
 
-const DMG = 8;  
+const DMG = 8; 
 
 // Рівні 
 
@@ -37,8 +38,9 @@ const levels = [
     }
 ];
 
-const LAP_BONUS_HP = 2;
+const BONUS = 2; 
 
-function applyLevelLook(index) {
-    document.getElementById("game").dataset.level = index;
-}
+// вигляд рівня
+function showLvl(index) {
+    document.getElementById("game").setAttribute("data-level", index);
+}            
