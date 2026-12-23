@@ -1,5 +1,7 @@
 "use strict";
 
+// Панелі гри 
+
 let hpFill = document.getElementById("hpFill");
 let hpText = document.getElementById("hpText");
 let gemText = document.getElementById("gemText");
