@@ -1,67 +1,63 @@
 "use strict";
 
-let music = null; // фонова музика поточного рівня
+// фонова музика
+let music = new Audio();
+music.volume = 0.5;
 
-// новий Audio на кожен звук
-function playSound(file, volume) {
-  const sound = new Audio(file);
-  sound.volume = volume;
-  sound.play();
+// трек грає по колу
+music.addEventListener("ended", function () {
+    music.currentTime = 0;
+    music.play();
+});
+
+// новий Audio на кожен звук щоб звуки накладувались
+function sfx(file, volume) {
+    let sound = new Audio(file);
+    sound.volume = volume;
+    sound.play();
 }
 
-function playMusic(levelIndex) {
-  stopMusic();
-  const track = new Audio("sounds/music-" + (levelIndex + 1) + ".mp3");
-  track.volume = 0.5;
-  // трек грає по колу
-  track.addEventListener("ended", function () {
-    track.currentTime = 0;
-    track.play();
-  });
-  track.play();
-  music = track;
+// у кожного рівня своя музика: music-1.mp3, music-2.mp3, music-3.mp3
+function playMusic(level) {
+    music.src = "sounds/music-" + (level + 1) + ".mp3";
+    music.play();
 }
 
 function stopMusic() {
-  if (music !== null) {
     music.pause();
-    music = null;
-  }
 }
 
-// на паузі музика зупиняється
-function pauseMusic(isPaused) {
-  if (music === null) {
-    return;
-  }
-  if (isPaused) {
-    music.pause();
-  } else {
-    music.play();
-  }
+// на паузі музика зупиняється, після продовження грає далі з того самого місця
+function pauseMusic(paused) {
+    if (paused) {
+        music.pause();
+    } else {
+        music.play();
+    }
 }
 
-shotObserver.subscribe(function () {
-  playSound("sounds/shot.mp3", 0.6);
+onShot.subscribe(function () {
+    sfx("sounds/shot.mp3", 0.6);
 });
 
-enemyHitObserver.subscribe(function () {
-  playSound("sounds/hit.mp3", 0.3);
+onHit.subscribe(function () {
+    sfx("sounds/hit.mp3", 0.3);
 });
 
-enemyKilledObserver.subscribe(function () {
-  playSound("sounds/explosion.mp3", 0.7);
+onKill.subscribe(function () {
+    sfx("sounds/explosion.mp3", 0.7);
 });
 
-playerHitObserver.subscribe(function () {
-  playSound("sounds/hit.mp3", 0.2);
+onHurt.subscribe(function () {
+    sfx("sounds/hit.mp3", 0.2);
 });
 
-gameOverObserver.subscribe(function () {
-  stopMusic();
-  playSound("sounds/explosion.mp3", 1);
+onLose.subscribe(function () {
+    stopMusic();
+    sfx("sounds/explosion.mp3", 1);
 });
 
-levelStartObserver.subscribe(playMusic);
-pauseObserver.subscribe(pauseMusic);
-menuObserver.subscribe(stopMusic);
+onLevel.subscribe(playMusic);
+onPause.subscribe(pauseMusic);
+onMenu.subscribe(stopMusic);
+
