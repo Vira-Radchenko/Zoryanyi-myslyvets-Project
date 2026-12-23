@@ -1,5 +1,7 @@
 "use strict";
 
+// стан гри
+
 const MAX_HP = 100; 
 
 let state;           
@@ -14,13 +16,16 @@ let winText = document.getElementById("winText");
 let loseScr = document.getElementById("loseScr");
 let loseText = document.getElementById("loseText");
 
-// сховати всі екрани (у кожного екрана клас overlay)
+// сховати всі екрани клас overlay)
 function hideAll() {
     let screens = document.querySelectorAll(".overlay");
     for (let i = 0; i < screens.length; i += 1) {
         screens[i].classList.add("hidden");
     }
 }
+
+// ===== Початок гри і рівня =====
+
 function newGame() {
     state = {
         hp: MAX_HP, 
@@ -43,8 +48,10 @@ function startLvl(index) {
     onLevel.broadcast(index);
 }
 
+// ===== Постріл =====
+
 layer.addEventListener("click", function (event) {
-   if (!playing || event.target.classList.contains("crystal")) {
+    if (!playing || event.target.classList.contains("crystal")) {
         return;
     }
     fire();
@@ -59,12 +66,16 @@ layer.addEventListener("click", function (event) {
         win();
     }
 });
+
+// ===== Кінець рівня =====
+
 function win() {
     playing = false;
     stopAtk();
     next = state.lvl + 1;
     let text = "Попереду — ";
 
+    //  нове коло
     if (next === levels.length) {
         next = 0;
         state.lap += 1;
@@ -77,6 +88,8 @@ function win() {
     }, 1500); 
 }
 
+//  атаки ворогів 
+
 function hurt(dmg) {
     state.hp = Math.max(state.hp - dmg, 0); 
     flash();
@@ -88,6 +101,20 @@ function hurt(dmg) {
         lose();
     }
 }
+
+function lose() {
+    playing = false;
+    stopAtk();
+    clear(); 
+    onLose.broadcast();
+    setTimeout(function () {
+        loseText.textContent = "Рахунок: " + state.score;
+        loseScr.classList.remove("hidden");
+    }, 800);
+}
+
+//  Пауза 
+
 function pause() {
     if (!playing) {
         return; 
@@ -105,6 +132,8 @@ function resume() {
     onPause.broadcast(false);
 }
 
+//  Вихід у меню 
+
 function toMenu() {
     playing = false;
     stopAtk();
@@ -114,6 +143,8 @@ function toMenu() {
     menu.classList.remove("hidden");
     onMenu.broadcast();
 }
+
+//  Кнопки 
 
 document.getElementById("newBtn").addEventListener("click", newGame);
 document.getElementById("restartBtn").addEventListener("click", newGame);
