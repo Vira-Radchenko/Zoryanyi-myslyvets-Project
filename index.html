@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Віра, Андрій, Маргарита, Артем">
+    <meta name="description" content="Зоряний мисливець — космічний клікер">
     <title>Зоряний мисливець</title>
     <link rel="stylesheet" href="style.css">
     <script src="js/observer.js" defer></script>
@@ -14,56 +16,56 @@
     <script src="js/audio.js" defer></script>
     <script src="js/repair.js" defer></script>
     <script src="js/main.js" defer></script>
-    <script src="js/save.js" defer></script>
+    <script src="js/record.js" defer></script>
 </head>
 <body>
+    <!-- ===== Гра: фон, вороги, ефекти, кабіна ===== -->
     <div id="game" class="game" data-level="0">
         <div class="planet"></div>
 
-        <!-- JS вороги -->
+        <!-- сюди JS додає ворогів -->
         <div id="enemies" class="layer"></div>
 
-        <!--  JS вибухи  -->
+        <!-- сюди JS додає вибухи і написи -->
         <div id="fx" class="layer"></div>
 
         <!-- кабіна: гармати і рамка -->
         <div class="layer cockpit">
-            <div id="cannonL" class="cannon left"></div>
-            <div id="cannonR" class="cannon right"></div>
+            <div id="gunL" class="cannon left"></div>
+            <div id="gunR" class="cannon right"></div>
             <div class="frame"></div>
         </div>
 
-        <!-- червоний спалах при влучанні -->
+        <!-- червоний спалах, коли ворог влучив -->
         <div id="hurt" class="layer hurt"></div>
     </div>
 
-    <!-- Панелі гри -->
+    <!-- ===== Панелі гри (HUD) ===== -->
     <div id="hud" class="hud hidden">
         <div class="panel top-left">
             <span class="crystal-icon"></span>
-            <span id="crystalText">0</span>
+            <span id="gemText">0</span>
             <span class="score">Рахунок: <span id="scoreText">0</span></span>
         </div>
         <div class="panel top-center">
-            <div id="levelName" class="level-name">Орбіта Землі</div>
-            <div id="enemiesLeft" class="small">Ворогів: 0</div>
+            <div id="lvlName" class="level-name">Орбіта Землі</div>
+            <div id="leftText" class="small">Ворогів: 0</div>
         </div>
         <button id="pauseBtn" class="btn small-btn top-right" type="button">Пауза</button>
 
         <div class="player">
             <div class="bar">
-                <div id="hullFill" class="bar-fill"></div>
-                <span id="hullText" class="bar-text">100/100</span>
+                <div id="hpFill" class="bar-fill"></div>
+                <span id="hpText" class="bar-text">100/100</span>
             </div>
             <div class="small">R — ремонт: 3 💎 → +30</div>
         </div>
     </div>
 
-    <!-- Головне меню  -->
+    <!-- ===== Головне меню ===== -->
     <div id="menu" class="overlay">
         <h1 class="title">Зоряний мисливець</h1>
-        <button id="continueBtn" class="btn hidden" type="button">Продовжити</button>
-        <button id="newGameBtn" class="btn" type="button">Нова гра</button>
+        <button id="newBtn" class="btn" type="button">Нова гра</button>
         <p id="menuBest" class="help">Рекорд: 0</p>
         <div class="help">
             <p>Клікай по ворогах. Рівні йдуть по колу, з кожним колом вороги міцніші.</p>
@@ -72,27 +74,27 @@
         </div>
     </div>
 
-    <!-- Пауза -->
-    <div id="pauseMenu" class="overlay hidden">
+    <!-- ===== Пауза ===== -->
+    <div id="pauseScr" class="overlay hidden">
         <h2 class="title">Пауза</h2>
         <button id="resumeBtn" class="btn" type="button">Продовжити</button>
-        <button id="pauseMenuBtn" class="btn" type="button">У меню</button>
+        <button id="quitBtn" class="btn" type="button">У меню</button>
     </div>
 
-    <!-- Рівень пройдено -->
-    <div id="levelScreen" class="overlay hidden">
+    <!-- ===== Рівень пройдено ===== -->
+    <div id="winScr" class="overlay hidden">
         <h2 class="title">Рівень пройдено!</h2>
-        <p id="levelText" class="help">Попереду — Астероїдне поле</p>
+        <p id="winText" class="help">Попереду — Астероїдне поле</p>
         <button id="nextBtn" class="btn" type="button">Далі</button>
     </div>
 
-    <!-- Програш -->
-    <div id="gameOverMenu" class="overlay hidden">
+    <!-- ===== Програш ===== -->
+    <div id="loseScr" class="overlay hidden">
         <h2 class="title danger">Корабель знищено</h2>
-        <p id="gameOverText" class="help">Рахунок: 0</p>
-        <p id="gameOverBest" class="help">Рекорд: 0</p>
+        <p id="loseText" class="help">Рахунок: 0</p>
+        <p id="loseBest" class="help">Рекорд: 0</p>
         <button id="restartBtn" class="btn" type="button">Ще раз</button>
-        <button id="gameOverMenuBtn" class="btn" type="button">У меню</button>
+        <button id="backBtn" class="btn" type="button">У меню</button>
     </div>
 
 </body>
