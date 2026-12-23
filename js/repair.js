@@ -2,34 +2,31 @@
 
 // ===== Ремонт корабля (клавіша R) =====
 
-const REPAIR_COST = 3;    // скільки кристалів коштує
-const REPAIR_AMOUNT = 30; // скільки корпусу додає
+const COST = 3;    // скільки кристалів коштує
+const FIX_HP = 30; // скільки корпусу додає
 
 function repair() {
-    if (!gameRunning || paused) {
-        return;
-    }
-    if (state.crystals < REPAIR_COST) {
-        popup("50%", "70%", "Недостатньо кристалів", "#ff8a8a");
-        return;
-    }
-    if (state.hull === state.maxHull) {
-        popup("50%", "70%", "Корпус і так цілий", "#8fe9ff");
-        return;
-    }
+    if (!playing) {
+        return;
+    }
+    if (state.gems < COST) {
+        popup("50%", "70%", "Недостатньо кристалів", "#ff8a8a");
+        return;
+    }
+    if (state.hp === MAX_HP) {
+        popup("50%", "70%", "Корпус і так цілий", "#8fe9ff");
+        return;
+    }
 
-    state.crystals -= REPAIR_COST;
-    state.hull += REPAIR_AMOUNT;
-    if (state.hull > state.maxHull) {
-        state.hull = state.maxHull;
-    }
-    popup("50%", "70%", "Ремонт +" + REPAIR_AMOUNT, "#7dff9a");
-    stateObserver.broadcast(state);
+    state.gems -= COST;
+    state.hp = Math.min(state.hp + FIX_HP, MAX_HP); // не більше максимуму
+    popup("50%", "70%", "Ремонт +" + FIX_HP, "#7dff9a");
+    onState.broadcast();
 }
 
 // event.code — фізична клавіша: працює і на англійській, і на українській розкладці
 document.addEventListener("keydown", function (event) {
-    if (event.code === "KeyR") {
-        repair();
-    }
+    if (event.code === "KeyR") {
+        repair();
+    }
 });
