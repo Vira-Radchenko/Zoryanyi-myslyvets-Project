@@ -36,3 +36,28 @@ function pauseMusic(paused) {
     }
 }
 
+onShot.subscribe(function () {
+    sfx("sounds/shot.mp3", 0.6);
+});
+
+onHit.subscribe(function () {
+    sfx("sounds/hit.mp3", 0.3);
+});
+
+onKill.subscribe(function () {
+    sfx("sounds/explosion.mp3", 0.7);
+});
+
+onHurt.subscribe(function () {
+    sfx("sounds/hit.mp3", 0.2);
+});
+
+onLose.subscribe(function () {
+    stopMusic();
+    sfx("sounds/explosion.mp3", 1);
+});
+
+onLevel.subscribe(playMusic);
+onPause.subscribe(pauseMusic);
+onMenu.subscribe(stopMusic);
+
