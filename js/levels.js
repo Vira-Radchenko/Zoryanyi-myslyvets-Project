@@ -1,6 +1,7 @@
 "use strict";
 
-// Типи ворогів
+//Типи ворогів 
+
 const TYPES = {
     ufo: { hp: 4, score: 100 },
     fighter: { hp: 3, score: 150 },
@@ -10,6 +11,7 @@ const TYPES = {
 const DMG = 8; 
 
 // Рівні 
+
 const levels = [
     {
         name: "Орбіта Землі",
@@ -41,6 +43,4 @@ const BONUS = 2;
 // вигляд рівня
 function showLvl(index) {
     document.getElementById("game").setAttribute("data-level", index);
-}
-
-    
+}            
