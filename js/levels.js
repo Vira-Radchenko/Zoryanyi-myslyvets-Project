@@ -1,7 +1,7 @@
 "use strict";
 
 // Типи ворогів 
-const TYPES = {
+const ENEMY_TYPES = {
     ufo: { hp: 4, score: 100 },
     fighter: { hp: 3, score: 150 },
     boss: { hp: 20, score: 1000 }
@@ -37,8 +37,8 @@ const levels = [
     }
 ];
 
-const BONUS = 2;
+const LAP_BONUS_HP = 2;
 
-function showLvl(index) {
+function applyLevelLook(index) {
     document.getElementById("game").dataset.level = index;
 }
