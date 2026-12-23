@@ -34,3 +34,20 @@ function popup(left, top, text, color) {
     el.style.color = color;
 }
 
+// червоні краї екрана, коли влучили в гравця
+function flashHurt() {
+    hurtEl.classList.add("show");
+    setTimeout(function () {
+        hurtEl.classList.remove("show");
+    }, 450);
+}
+
+// віддача обох гармат при пострілі
+function cannonFire() {
+    cannonL.classList.add("fire");
+    cannonR.classList.add("fire");
+    setTimeout(function () {
+        cannonL.classList.remove("fire");
+        cannonR.classList.remove("fire");
+    }, 150);
+}
