@@ -14,12 +14,12 @@ function Observer() {
     };
 }
 
-const onShot = new Observer();  
-const onHit = new Observer();   
-const onKill = new Observer();  
-const onHurt = new Observer();  
-const onState = new Observer(); 
-const onLevel = new Observer(); 
-const onPause = new Observer(); 
-const onLose = new Observer();  
-const onMenu = new Observer();  
+const shotObserver = new Observer();  
+const enemyHitObserver = new Observer();   
+const enemyKilledObserver = new Observer();  
+const playerHitObserver = new Observer();  
+const stateObserver = new Observer(); 
+const levelStartObserver = new Observer(); 
+const pauseObserver = new Observer(); 
+const gameOverObserver = new Observer();  
+const menuObserver = new Observer();  
